@@ -130,6 +130,24 @@ ninja.data = [{
           description: "",
           section: "News",handler: () => {
               window.location.href = "/news/2026-08-26-boltnet-paper.html";
+            },},{id: "news-phonevitals-forensic-diagnostics-for-android-phones",
+          title: 'PhoneVitals: forensic diagnostics for Android phones',
+          description: "",
+          section: "News",handler: () => {
+              window.location.href = "/news/2026-10-11-phonevitals-release.html";
+            },},{id: "news-robot-started-a-new-position-as-edge-ai-engineer-at-neura-robotics-in-riederich-germany-while-completing-my-phd-at-unimore",
+          title: ':robot: Started a new position as Edge AI Engineer at NEURA Robotics in...',
+          description: "",
+          section: "News",},{id: "news-edgepowermeter-v2-1-an-mcp-server-for-ai-agents",
+          title: 'EdgePowerMeter v2.1: an MCP server for AI agents',
+          description: "",
+          section: "News",handler: () => {
+              window.location.href = "/news/2026-11-21-edgepowermeter-mcp.html";
+            },},{id: "news-nodellm-a-local-llm-node-on-an-android-phone",
+          title: 'NodeLLM: a local LLM node on an Android phone',
+          description: "",
+          section: "News",handler: () => {
+              window.location.href = "/news/2026-12-01-nodellm-release.html";
             },},{id: "projects-autodock",
           title: 'AutoDock',
           description: "A Docker-based Framework for Accelerating AI Research on Heterogeneous Embedded Systems",
@@ -165,11 +183,21 @@ ninja.data = [{
           description: "A Multi-Stage Perception System for Autonomous Driving Environments",
           section: "Projects",handler: () => {
               window.location.href = "/projects/MultiVision.html";
+            },},{id: "projects-nodellm",
+          title: 'NodeLLM',
+          description: "Turning an Android Phone into a Shared, Local LLM Node",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/NodeLLM.html";
             },},{id: "projects-oscup",
           title: 'OSCUP',
           description: "Open Source Custom UART Protocol for Reliable Embedded Communication",
           section: "Projects",handler: () => {
               window.location.href = "/projects/OSCUP.html";
+            },},{id: "projects-phonevitals",
+          title: 'PhoneVitals',
+          description: "Forensic Analysis and Diagnostics of Android Phones over USB",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/PhoneVitals.html";
             },},{id: "projects-pytorch-essentials",
           title: 'PyTorch Essentials',
           description: "A Comprehensive Educational Framework for Deep Learning with PyTorch",
@@ -180,6 +208,11 @@ ninja.data = [{
           description: "Multi-Agent Reinforcement Learning Framework with Pheromone-Based Coordination",
           section: "Projects",handler: () => {
               window.location.href = "/projects/RL-Swarm.html";
+            },},{id: "projects-smartphonepi",
+          title: 'SmartphonePi',
+          description: "Repurposing an Old Android Phone as an Edge AI Device",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/SmartphonePi.html";
             },},{id: "projects-takunet",
           title: 'TakuNet',
           description: "An Energy-Efficient CNN for Real-Time Inference on Embedded UAV Systems",
@@ -190,6 +223,11 @@ ninja.data = [{
           description: "Energy-Efficient Models for Real-Time Aerial Disaster Response and Monitoring on Edge Devices",
           section: "Projects",handler: () => {
               window.location.href = "/projects/TakuNetV2.html";
+            },},{id: "projects-tof-thermal-cam-array",
+          title: 'ToF-Thermal-Cam-Array',
+          description: "A Synchronized RGB, Time-of-Flight and Thermal Sensor Hub (work in progress)",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/ToFThermalCamArray.html";
             },},{
         id: 'social-email',
         title: 'email',

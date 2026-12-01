@@ -32,7 +32,7 @@ The ONNX Runtime session adapts to the device: it detects the number of CPU core
 
 ## Features
 
-- **On-device classification** with [TakuNet](/projects/TakuNet/) variants (FP16, FP32 and a simplified FP32 graph), to test lightweight models on real phone hardware.
+- **On-device classification** with [TakuNet](/projects/TakuNet.html) variants (FP16, FP32 and a simplified FP32 graph), to test lightweight models on real phone hardware.
 - **Benchmark script**: warm-up followed by timed runs, reporting mean, median, standard deviation, p95 and p99 latency and FPS, with configurable threads and fixed seeds.
 - **Web interfaces**: an on-demand snapshot mode (low load, one frame per request), a continuous MJPEG stream with live classification and an optional enhancement mode, and a V4L2 stream for Linux cameras.
 - **Hardware access without root** through Termux:API: battery, sensors, location, camera and microphone.

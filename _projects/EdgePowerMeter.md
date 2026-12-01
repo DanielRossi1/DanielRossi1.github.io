@@ -19,67 +19,59 @@ related_publications: false
 
 ## Abstract
 
-**EdgePowerMeter** is a specialized hardware-software instrument designed for the precise measurement and analysis of power consumption in embedded AI systems. Addressing the need for granular energy profiling in edge computing, this tool combines a custom-designed ESP32-C3 based acquisition board with a high-throughput Python desktop application. It enables researchers to correlate power usage (Watts) with model inference performance (FPS), deriving critical efficiency metrics such as **Joules per Inference** and **FPS/Watt**, which are essential for optimizing neural networks on battery-constrained devices.
+**EdgePowerMeter** is an open-source hardware and software instrument for measuring the power consumption of embedded AI systems. A custom **ESP32-C3 + INA226** acquisition board streams voltage, current and power to a **PySide6** desktop application, which correlates power draw with inference throughput. It reports the metrics that matter when a model has to run on a battery: **Joules per inference**, **inferences per Joule** and **FPS/Watt**.
 
-## System Architecture
+Version **2.x** rewrote the firmware and the desktop application. It added a device-clock time base, a dedicated benchmark mode, power-supply quality analysis and an **Automation API with an MCP server**, so that AI agents and scripts can run measurement campaigns on their own.
 
-The system operates on a master-slave architecture where the embedded probe acquires telemetry data and streams it to a host workstation for visualization and logging.
+## Hardware
 
-### Hardware Acquisition Layer
+- **INA226** high-precision current and power monitor (I²C) on a 0.01 Ω shunt.
+- **ESP32-C3** RISC-V microcontroller with native USB-Serial.
+- **DS3231** real-time clock for accurate timestamps, synchronizable with the PC.
+- **SSD1306** OLED display (128×32) for live readings.
+- Remote configuration of the INA226 averaging and conversion times, with presets from about 2 Hz to about 900 Hz, saved on the device.
 
-The sensing unit is built around the **INA226**, a high-precision current and power monitor with an I2C interface.
+Firmware 2.x uses a binary protocol with **device-clock microsecond timestamps** and **sequence numbers**. Sample spacing, energy and spectrum are therefore not distorted by USB or PC latency, and lost samples are detected.
 
-- **Microcontroller**: **ESP32-C3** RISC-V MCU, chosen for its low power consumption and native USB-Serial capabilities.
-- **Sampling Rate**: Configured for high-frequency sampling to capture transient power spikes typical of GPU workload bursts.
-- **Communication**: Utilizes a high-speed UART link (921600 baud) to transmit voltage, current, and power readings with minimal latency.
+## Desktop Application
 
-### Software Analysis Suite
+<div class="row">
+    <div class="col-sm mt-3 mt-md-0">
+        {% include figure.liquid path="assets/img/projects/EdgePowerMeter/screenshots/live.png" title="Live page" class="img-fluid rounded z-depth-1" %}
+    </div>
+    <div class="col-sm mt-3 mt-md-0">
+        {% include figure.liquid path="assets/img/projects/EdgePowerMeter/screenshots/analysis-benchmark.png" title="Benchmark tab" class="img-fluid rounded z-depth-1" %}
+    </div>
+</div>
+<div class="caption">
+    Left: live voltage, current and power plots with running energy totals. Right: benchmark tab computing energy per inference and FPS/W (simulated demo data).
+</div>
 
-The host application is developed in **Python** using the **PySide6 (Qt)** framework, providing a responsive GUI for real-time data visualization.
+The application is organized in five pages: **Live**, **Analysis**, **Device**, **Settings** and **About**.
 
-- **Real-Time Plotting**: Visualizes power consumption waveforms dynamically.
-- **Metric Integration**: Can ingest external performance logs (e.g., from a running AI model) to compute efficiency metrics in real-time.
-- **Data Export**: Supports logging to CSV and JSON formats for post-hoc analysis in tools like MATLAB or Pandas.
+- **Live acquisition**: three synchronized plots with peak-preserving decimation, which stay smooth after hours at about 1 kHz. Every acquisition is recorded continuously to a crash-safe CSV file.
+- **Markers**: events marked during a run split it into segments, each with its own duration, energy, average and peak power.
+- **Benchmark mode**: energy per inference, inferences per Joule and FPS/W, computed for a selection or a segment, also net of the idle power.
+- **Power-supply quality**: ripple, RMS noise, load regulation and settling time of the supply rail, plus a frequency spectrum to spot periodic bursts, throttling cycles and regulator ripple.
+- **Calibration**: shunt value, current zero, voltage and current gain and offset.
+- **Export**: CSV import and export, and PDF reports with vector charts, statistics, markers and benchmark results.
+- **5 languages** (English, Italian, Spanish, French, German), packaged as snap, .deb and AppImage, with Windows and macOS (including Apple Silicon) builds.
 
-## Implementation Details
+## Automation API and MCP Server
 
-### Firmware (C++)
+Since **v2.1**, EdgePowerMeter can be driven by AI agents and scripts. It exposes a localhost HTTP API protected by a token, and an **MCP server** with 38 tools: start and stop acquisition, measure, place markers, compute statistics and energy benchmarks, analyze the spectrum, render plots, and save and compare runs. A **headless mode** runs the whole measurement pipeline without a window, which makes unattended benchmark campaigns on edge devices straightforward.
 
-The firmware is optimized for throughput. It continuously polls the INA226 registers and formats the data into a lightweight binary or text protocol.
-
-```cpp
-// Snippet: High-speed serial transmission
-void loop() {
-    float busVoltage = ina.readBusVoltage();
-    float current_mA = ina.readShuntCurrent();
-    float power_mW = ina.readBusPower();
-
-    Serial.printf("%.3f,%.3f,%.3f\n", busVoltage, current_mA, power_mW);
-    // Minimal delay to maximize sampling rate
-}
-```
-
-### Desktop Application (Python)
-
-The desktop app uses multi-threading to decouple serial data acquisition from UI rendering, ensuring smooth performance even at high data rates.
-
-```python
-# Snippet: Data Acquisition Thread
-class Worker(QThread):
-    def run(self):
-        while self.running:
-            line = self.serial_port.readline().decode('utf-8')
-            voltage, current, power = parse_data(line)
-            self.data_signal.emit(voltage, current, power)
+```bash
+claude mcp add edgepowermeter -- edgepowermeter --mcp
 ```
 
 ## Experimental Utility
 
-This tool has been instrumental in benchmarking various edge accelerators, including the NVIDIA Jetson family and Raspberry Pi, allowing for:
+The tool is used to benchmark edge accelerators, including the NVIDIA Jetson family and Raspberry Pi, for:
 
-- **Thermal Throttling Analysis**: Observing power drops correlated with thermal events.
-- **Model Quantization Impact**: Quantifying the energy savings of INT8 vs FP16 inference.
-- **Idle vs Load Profiling**: Accurately measuring the baseline power consumption of carrier boards.
+- **Energy per inference**: comparing architectures and precisions (e.g., INT8 vs FP16) by the energy they actually spend.
+- **Thermal throttling analysis**: relating power drops to thermal events.
+- **Idle vs load profiling**: measuring the baseline consumption of carrier boards and subtracting it from the inference cost.
 
 ## Resources
 

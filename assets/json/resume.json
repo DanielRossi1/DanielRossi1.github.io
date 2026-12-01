@@ -1,7 +1,7 @@
 {
   "basics": {
     "name": "Daniel Rossi",
-    "occupation": "PhD Researcher in Computer Vision",
+    "occupation": "Edge AI Engineer",
     "image": "",
     "email": "daniel.rossi@unimore.it",
     "phone": "",
@@ -10,9 +10,9 @@
     "location": {
       "address": "",
       "postalCode": "",
-      "city": "Modena",
-      "countryCode": "IT",
-      "region": "Emilia-Romagna"
+      "city": "Riederich",
+      "countryCode": "DE",
+      "region": "Baden-Württemberg"
     },
     "profiles": [
       {
@@ -28,6 +28,14 @@
     ]
   },
   "work": [
+    {
+      "name": "NEURA Robotics",
+      "location": "Riederich, Germany",
+      "position": "Edge AI Engineer",
+      "url": "https://neura-robotics.com",
+      "startDate": "2026-11-01",
+      "endDate": "Present"
+    },
     {
       "name": "AImageLab, University of Modena and Reggio Emilia",
       "location": "Modena, Italy",

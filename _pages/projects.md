@@ -18,6 +18,10 @@ projects_to_show:
   - EdgePowerMeter
   - OSCUP
   - FiremanSam
+  - NodeLLM
+  - PhoneVitals
+  - SmartphonePi
+  - ToFThermalCamArray
   - PytorchEssentials
   - MarsSpectrometry
   - BrainForce

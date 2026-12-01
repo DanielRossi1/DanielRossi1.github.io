@@ -4,7 +4,7 @@
     - name: Full Name
       value: Daniel Rossi
     - name: Location
-      value: Modena, Italy
+      value: Riederich, Germany
     - name: Email
       value: daniel.rossi@unimore.it
     - name: Languages
@@ -48,6 +48,9 @@
 - title: Experience
   type: time_table
   contents:
+    - title: Edge AI Engineer
+      institution: NEURA Robotics, Riederich, Germany
+      year: Nov 2026 - Present
     - title: PhD Researcher in Computer Vision
       institution: AImageLab, Università di Modena e Reggio Emilia, Modena, Italy
       year: 2023 - Present
